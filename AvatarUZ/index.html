@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AvatarUZ</title>
+  <style>
+    :root {
+      --bg-overlay: rgba(8, 14, 28, 0.78);
+      --card-bg: rgba(15, 23, 42, 0.88);
+      --accent: #38bdf8;
+      --accent-warm: #f59e0b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image:
+        linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+        url("./fon.jpg");
+      background-color: #0b1120;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(8, 14, 28, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 14px 20px;
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    nav { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    nav a, .btn {
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(30, 41, 59, 0.85);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    nav a:hover, .btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .btn-primary:hover { color: #082f49; opacity: 0.92; }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    section[id] { scroll-margin-top: 84px; }
+
+    .hero {
+      text-align: center;
+      padding: 52px 20px 24px;
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    .hero h1 { font-size: 2.4rem; margin-bottom: 10px; color: #fff; }
+    .hero p { color: #cbd5e1; }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 20px 20px 70px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      border-left: 4px solid var(--accent-warm);
+      padding-left: 12px;
+    }
+
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .search-box { margin-bottom: 22px; }
+    #searchInput {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+    #searchInput:focus { border-color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .badge {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.2);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card h3 { font-size: 1.25rem; color: #fff; }
+    .card p { color: #cbd5e1; font-size: 0.93rem; white-space: pre-line; flex: 1; }
+    .card-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .card-actions .btn { padding: 6px 11px; font-size: 0.84rem; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      background: #1e293b;
+    }
+
+    .gallery-footer {
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+    }
+
+    .media-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .media-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .media-card video, .media-card audio {
+      width: 100%;
+      border-radius: 10px;
+      background: #020617;
+    }
+
+    .media-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(2, 6, 23, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-box label { font-size: 0.88rem; color: var(--muted); }
+    .modal-box input, .modal-box textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #1e293b;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .modal-box textarea { min-height: 150px; resize: vertical; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+    .lightbox-img { max-width: 92vw; max-height: 82vh; border-radius: 12px; }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: var(--muted);
+      background: rgba(8, 14, 28, 0.9);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">AvatarUZ</a>
+      <nav>
+        <a href="#qahramonlar">Qahramonlar</a>
+        <a href="#galereya">Galereya (30)</a>
+        <a href="#videolar">Video</a>
+        <a href="#audiolar">Audio</a>
+        <label class="btn">
+          Fon rasmi
+          <input type="file" id="bgFileInput" accept="image/*" hidden />
+        </label>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>AvatarUZ</h1>
+    <p>Avatar: So'nggi Havo Magi — qahramonlar, 30 ta galereya rasmi, shaxsiy videolar va audiolar.</p>
+  </section>
+
+  <main class="container">
+    <!-- Qahramonlar -->
+    <section id="qahramonlar">
+      <div class="section-head">
+        <h2 class="section-title">Qahramonlar</h2>
+        <div class="toolbar">
+          <button class="btn btn-primary" onclick="openCharModal()">+ Qahramon qo'shish</button>
+          <button class="btn" onclick="exportData()">JSON saqlash</button>
+          <label class="btn">
+            JSON yuklash
+            <input type="file" id="importJsonInput" accept=".json" hidden />
+          </label>
+          <button class="btn btn-danger" onclick="resetDefaults()">Standart holat</button>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Qahramon ismini, unsurini yoki ma'lumotidagi so'zni yozing..."
+          oninput="renderCharacters()"
+        />
+      </div>
+
+      <div class="grid" id="charactersGrid"></div>
+      <p id="noResults" style="display:none; text-align:center; color:var(--muted); padding:26px;">
+        Bunday qahramon topilmadi.
+      </p>
+    </section>
+
+    <!-- Galereya (30 ta rasm) -->
+    <section id="galereya" style="margin-top: 64px;">
+      <div class="section-head">
+        <h2 class="section-title">Galereya (rasm1.jpg – rasm30.jpg)</h2>
+        <div class="toolbar">
+          <label class="btn btn-primary">
+            + Kompyuterdan rasm
+            <input type="file" id="galleryFileInput" accept="image/*" multiple hidden />
+          </label>
+          <button class="btn" onclick="openMediaModal('image')">+ Havola/fayl</button>
+        </div>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Video bo'limi -->
+    <section id="videolar" style="margin-top: 64px;">
+      <div class="section-head">
+        <h2 class="section-title">Video bo'limi</h2>
+        <div class="toolbar">
+          <label class="btn btn-primary">
+            + Video yuklash (MP4/WebM)
+            <input type="file" id="videoFileInput" accept="video/*" multiple hidden />
+          </label>
+          <button class="btn" onclick="openMediaModal('video')">+ Video fayl/URL</button>
+        </div>
+      </div>
+      <div class="media-list" id="videoGrid"></div>
+    </section>
+
+    <!-- Audio bo'limi -->
+    <section id="audiolar" style="margin-top: 64px;">
+      <div class="section-head">
+        <h2 class="section-title">Audio bo'limi</h2>
+        <div class="toolbar">
+          <label class="btn btn-primary">
+            + Audio yuklash (MP3/WAV)
+            <input type="file" id="audioFileInput" accept="audio/*" multiple hidden />
+          </label>
+          <button class="btn" onclick="openMediaModal('audio')">+ Audio fayl/URL</button>
+        </div>
+      </div>
+      <div class="media-list" id="audioGrid"></div>
+    </section>
+  </main>
+
+  <!-- Qahramon modali -->
+  <div class="modal" id="charModal">
+    <div class="modal-box">
+      <h3 id="charModalTitle">Qahramon ma'lumoti</h3>
+      <input type="hidden" id="editCharId" />
+      <label>Ism</label>
+      <input type="text" id="charName" placeholder="Masalan: Avatar Aang" />
+      <label>Unsur / Rol</label>
+      <input type="text" id="charElement" placeholder="Masalan: Havo / Avatar" />
+      <label>Batafsil ma'lumot</label>
+      <textarea id="charInfo" placeholder="Biografiya, qobiliyatlar, faktlar..."></textarea>
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal('charModal')">Bekor qilish</button>
+        <button class="btn btn-primary" onclick="saveCharacter()">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rasm / Video / Audio URL modali -->
+  <div class="modal" id="mediaModal">
+    <div class="modal-box">
+      <h3 id="mediaModalTitle">Qo'shish</h3>
+      <input type="hidden" id="mediaType" />
+      <label>Fayl nomi yoki havola (masalan: video1.mp4, audio1.mp3, rasm31.jpg)</label>
+      <input type="text" id="mediaSrc" placeholder="fayl.mp4" />
+      <label>Sarlavha / Izoh</label>
+      <input type="text" id="mediaTitle" placeholder="Tavsif" />
+      <div class="modal-actions">
+        <button class="btn" onclick="closeModal('mediaModal')">Bekor qilish</button>
+        <button class="btn btn-primary" onclick="saveMediaUrl()">Qo'shish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="modal" id="lightboxModal" onclick="closeModal('lightboxModal')">
+    <img id="lightboxImg" class="lightbox-img" alt="Katta rasm" />
+  </div>
+
+  <footer>&copy; 2026 AvatarUZ</footer>
+
+  <script>
+    const CHAR_KEY = "avataruz_chars_v1";
+    const GAL_KEY  = "avataruz_gal_v1";
+    const VID_KEY  = "avataruz_vid_v1";
+    const AUD_KEY  = "avataruz_aud_v1";
+    const BG_KEY   = "avataruz_bg_v1";
+
+    const defaultCharacters = [
+      {
+        id: "aang",
+        name: "Avatar Aang",
+        element: "Havo / Avatar",
+        info: "So'nggi havo magi va to'rt unsur (Havo, Suv, Yer, Olov) egasi. 100 yil aysbergda muzlab qolgan, Avatar rejimida katta kuchga ega bo'ladi va dunyoda muvozanat o'rnatadi."
+      },
+      {
+        id: "katara",
+        name: "Katara",
+        element: "Suv magi",
+        info: "Janubiy Suv qabilasidan chiqqan kuchli suv magi va davolovchi. Aangning birinchi ustozi, qon boshqaruvini ham o'rgangan, jamoaning tayanchi."
+      },
+      {
+        id: "sokka",
+        name: "Sokka",
+        element: "Jangchi / Strateg",
+        info: "Kataraning akasi. Magik kuchi yo'q, lekin bumerang, kosmik qilich va harbiy rejalari bilan jamoani ko'p bor qutqaradi."
+      },
+      {
+        id: "toph",
+        name: "Toph Beifong",
+        element: "Yer / Metall magi",
+        info: "Ko'zi ojiz bo'lsa-da, yer tebranishlari orqali atrofni ko'radi. Metallni boshqarish san'atini yaratgan eng kuchli yer maglaridan biri."
+      },
+      {
+        id: "zuko",
+        name: "Zuko",
+        element: "Olov magi",
+        info: "Olov Xalqi shahzodasi, keyinchalik Olov Lordi va Aangning olov ustozi. Chaqmoqni yo'naltira oladi."
+      },
+      {
+        id: "iroh",
+        name: "Amaki Iroh",
+        element: "Olov magi / Donishmand",
+        info: "Zukoning amakisi, 'G'arb ajdari' laqabli sobiq general. Choyni, tinchlikni va hayotiy donolikni sevadi."
+      },
+      {
+        id: "azula",
+        name: "Azula",
+        element: "Olov magi",
+        info: "Zukoning singlisi, ko'k olov va chaqmoq hosil qila oladigan nihoyatda xavfli va aqlli raqib."
+      },
+      {
+        id: "appa",
+        name: "Appa",
+        element: "Uchar bizon",
+        info: "Aangning sodiq uchar bizoni. Jamoa qit'alararo sayohatlarda uning yordamida uchadi."
+      },
+      {
+        id: "momo",
+        name: "Momo",
+        element: "Qanotli lemur",
+        info: "Janubiy Havo ibodatxonasidan topilgan quvnoq va chaqqon qanotli lemur."
+      },
+      {
+        id: "suki",
+        name: "Suki",
+        element: "Kyoshi jangchisi",
+        info: "Kyoshi oroli jangchilari sardori, yelpig'ich va yaqin jang ustasi."
+      }
+    ];
+
+    const galleryCaptions = [
+      "Aang va do'stlari", "To'rt unsur", "Appa osmonda", "Janubiy Suv qabilasi", "Shimoliy Suv qabilasi",
+      "Ba Sing Se devorlari", "Omashu shahri", "Olov Xalqi poytaxti", "Havo ibodatxonasi", "Avatar rejimi",
+      "Katara suv sehri", "Sokka bumerangi", "Toph metall sehri", "Zuko va olov", "Amaki Iroh choyi",
+      "Azula chaqmog'i", "Momo va Aang", "Kyoshi jangchilari", "Quyosh jangchilari", "Ajdarho raqsi",
+      "Quyosh tutilishi", "So'zin kometasi", "Ruhlar dunyosi", "Aysberg siri", "Yer qirolligi",
+      "Choy do'koni", "Aangning tayog'i", "Suv osti jangi", "Qahramonlar yig'ini", "Tinchlik davri"
+    ];
+
+    const defaultGallery = Array.from({ length: 30 }, (_, i) => ({
+      src: `rasm${i + 1}.jpg`,
+      caption: `rasm${i + 1}.jpg — ${galleryCaptions[i]}`
+    }));
+
+    const defaultVideos = [
+      { src: "video1.mp4", title: "AvatarUZ — Video 1 (video1.mp4 faylini qo'ying)" }
+    ];
+
+    const defaultAudios = [
+      { src: "audio1.mp3", title: "AvatarUZ — Audio 1 (audio1.mp3 faylini qo'ying)" }
+    ];
+
+    let characters = loadJson(CHAR_KEY, defaultCharacters);
+    let gallery    = loadJson(GAL_KEY, defaultGallery);
+    let videos     = loadJson(VID_KEY, defaultVideos);
+    let audios     = loadJson(AUD_KEY, defaultAudios);
+
+    const savedBg = localStorage.getItem(BG_KEY);
+    if (savedBg) applyBg(savedBg);
+
+    function loadJson(key, fallback) {
+      try {
+        const v = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(v) ? v : [...fallback];
+      } catch { return [...fallback]; }
+    }
+
+    function applyBg(urlOrData) {
+      document.body.style.backgroundImage =
+        `linear-gradient(rgba(8, 14, 28, 0.78), rgba(8, 14, 28, 0.78)), url("${urlOrData}")`;
+    }
+
+    function saveAll() {
+      try {
+        localStorage.setItem(CHAR_KEY, JSON.stringify(characters));
+        localStorage.setItem(GAL_KEY, JSON.stringify(gallery));
+        localStorage.setItem(VID_KEY, JSON.stringify(videos));
+        localStorage.setItem(AUD_KEY, JSON.stringify(audios));
+      } catch {
+        alert("Brauzer xotirasi to'ldi. Katta video/audio uchun fayl nomini (video1.mp4) ishlating yoki JSON saqlang.");
+      }
+    }
+
+    function renderCharacters() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const grid = document.getElementById("charactersGrid");
+      const filtered = characters.filter(c =>
+        (c.name + " " + c.element + " " + c.info).toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = filtered.map(c => `
+        <div class="card">
+          <span class="badge">${esc(c.element)}</span>
+          <h3>${esc(c.name)}</h3>
+          <p>${esc(c.info)}</p>
+          <div class="card-actions">
+            <button class="btn" onclick="openCharModal('${c.id}')">Tahrirlash</button>
+            <button class="btn btn-danger" onclick="deleteChar('${c.id}')">O'chirish</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("noResults").style.display = filtered.length ? "none" : "block";
+    }
+
+    function renderGallery() {
+      document.getElementById("galleryGrid").innerHTML = gallery.map((item, i) => `
+        <div class="gallery-item">
+          <img src="${escAttr(item.src)}" alt="${escAttr(item.caption)}" onclick="openLightbox('${escAttr(item.src)}')" />
+          <div class="gallery-footer">
+            <span>${esc(item.caption || "Rasm")}</span>
+            <button class="btn btn-danger" style="padding:3px 8px;font-size:0.78rem;" onclick="delItem('gal',${i})">X</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderVideos() {
+      document.getElementById("videoGrid").innerHTML = videos.map((v, i) => `
+        <div class="media-card">
+          <video controls preload="metadata" src="${escAttr(v.src)}"></video>
+          <div class="media-meta">
+            <span>${esc(v.title || v.src)}</span>
+            <button class="btn btn-danger" style="padding:4px 9px;font-size:0.8rem;" onclick="delItem('vid',${i})">O'chirish</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAudios() {
+      document.getElementById("audioGrid").innerHTML = audios.map((a, i) => `
+        <div class="media-card">
+          <audio controls preload="metadata" src="${escAttr(a.src)}"></audio>
+          <div class="media-meta">
+            <span>${esc(a.title || a.src)}</span>
+            <button class="btn btn-danger" style="padding:4px 9px;font-size:0.8rem;" onclick="delItem('aud',${i})">O'chirish</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCharModal(id = null) {
+      document.getElementById("editCharId").value = id || "";
+      if (id) {
+        const c = characters.find(x => x.id === id);
+        if (!c) return;
+        document.getElementById("charModalTitle").textContent = "Tahrirlash";
+        document.getElementById("charName").value = c.name;
+        document.getElementById("charElement").value = c.element;
+        document.getElementById("charInfo").value = c.info;
+      } else {
+        document.getElementById("charModalTitle").textContent = "Yangi qahramon";
+        document.getElementById("charName").value = "";
+        document.getElementById("charElement").value = "";
+        document.getElementById("charInfo").value = "";
+      }
+      document.getElementById("charModal").classList.add("open");
+    }
+
+    function saveCharacter() {
+      const id = document.getElementById("editCharId").value;
+      const name = document.getElementById("charName").value.trim();
+      const element = document.getElementById("charElement").value.trim() || "Qahramon";
+      const info = document.getElementById("charInfo").value.trim();
+      if (!name) return alert("Ism kiriting.");
+
+      if (id) {
+        const c = characters.find(x => x.id === id);
+        if (c) { c.name = name; c.element = element; c.info = info; }
+      } else {
+        characters.unshift({ id: "c_" + Date.now(), name, element, info });
+      }
+      saveAll();
+      renderCharacters();
+      closeModal("charModal");
+    }
+
+    function deleteChar(id) {
+      if (!confirm("O'chirasizmi?")) return;
+      characters = characters.filter(x => x.id !== id);
+      saveAll();
+      renderCharacters();
+    }
+
+    function openMediaModal(type) {
+      document.getElementById("mediaType").value = type;
+      document.getElementById("mediaSrc").value = "";
+      document.getElementById("mediaTitle").value = "";
+      document.getElementById("mediaModalTitle").textContent =
+        type === "video" ? "Video qo'shish" : type === "audio" ? "Audio qo'shish" : "Rasm qo'shish";
+      document.getElementById("mediaModal").classList.add("open");
+    }
+
+    function saveMediaUrl() {
+      const type = document.getElementById("mediaType").value;
+      const src = document.getElementById("mediaSrc").value.trim();
+      const title = document.getElementById("mediaTitle").value.trim() || src;
+      if (!src) return alert("Fayl nomi yoki havola kiriting.");
+
+      if (type === "video") { videos.unshift({ src, title }); renderVideos(); }
+      else if (type === "audio") { audios.unshift({ src, title }); renderAudios(); }
+      else { gallery.unshift({ src, caption: title }); renderGallery(); }
+
+      saveAll();
+      closeModal("mediaModal");
+    }
+
+    function delItem(kind, idx) {
+      if (kind === "gal") { gallery.splice(idx, 1); renderGallery(); }
+      if (kind === "vid") { videos.splice(idx, 1); renderVideos(); }
+      if (kind === "aud") { audios.splice(idx, 1); renderAudios(); }
+      saveAll();
+    }
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.getElementById("bgFileInput").addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        applyBg(ev.target.result);
+        try { localStorage.setItem(BG_KEY, ev.target.result); } catch {}
+      };
+      r.readAsDataURL(f);
+    });
+
+    function bindMultiUpload(inputId, targetArr, field, renderFn) {
+      document.getElementById(inputId).addEventListener("change", e => {
+        Array.from(e.target.files || []).forEach(f => {
+          const r = new FileReader();
+          r.onload = ev => {
+            targetArr.unshift({ src: ev.target.result, [field]: f.name });
+            saveAll();
+            renderFn();
+          };
+          r.readAsDataURL(f);
+        });
+      });
+    }
+
+    bindMultiUpload("galleryFileInput", gallery, "caption", renderGallery);
+    bindMultiUpload("videoFileInput", videos, "title", renderVideos);
+    bindMultiUpload("audioFileInput", audios, "title", renderAudios);
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify({ characters, gallery, videos, audios }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "avataruz-malumotlar.json";
+      a.click();
+    }
+
+    document.getElementById("importJsonInput").addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (Array.isArray(d.characters)) characters = d.characters;
+          if (Array.isArray(d.gallery)) gallery = d.gallery;
+          if (Array.isArray(d.videos)) videos = d.videos;
+          if (Array.isArray(d.audios)) audios = d.audios;
+          saveAll();
+          renderCharacters(); renderGallery(); renderVideos(); renderAudios();
+          alert("Yuklandi!");
+        } catch { alert("JSON xato."); }
+      };
+      r.readAsText(f);
+    });
+
+    function resetDefaults() {
+      if (!confirm("Standart holatga qaytarilsinmi?")) return;
+      [CHAR_KEY, GAL_KEY, VID_KEY, AUD_KEY, BG_KEY].forEach(k => localStorage.removeItem(k));
+      characters = [...defaultCharacters];
+      gallery = [...defaultGallery];
+      videos = [...defaultVideos];
+      audios = [...defaultAudios];
+      document.body.style.backgroundImage = "";
+      renderCharacters(); renderGallery(); renderVideos(); renderAudios();
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function escAttr(s) { return esc(s).replace(/`/g, "&#96;"); }
+
+    renderCharacters(); renderGallery(); renderVideos(); renderAudios();
+  </script>
+</body>
+</html>
